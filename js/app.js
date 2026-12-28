@@ -1,4 +1,4 @@
-import { attachPapercraftMode } from './papercraft-3d.js?v=20261228-3';
+import { attachPapercraftMode, getOrigamiOtterSVG, buildOrigamiOtter3D } from './papercraft-3d.js?v=20261228-4';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let data,THREE,OrbitControls, scene3d, camera, renderer, controls, islandGroups=[], reduced=localStorage.getItem('otter-motion')==='reduced', visited=new Set(JSON.parse(localStorage.getItem('otter-visited')||'[]')), filter='全部', activeId=null, sky='day';
 let animHandles={waterMesh:null,foamRings:[],clouds:[],boat:null,birds:[],smokePuffs:[],atomRings:[],dataNodes:[],birdWings:[],printHead:null,obsDome:null,waterfalls:[],flagMesh:null,glowMats:[],lights:{},hoveredId:null};
@@ -320,12 +320,10 @@ function addLandmark(g,i,s,item){
     // Outdoor timber deck & sign
     const deck=box(0xc99c6b,.95,.07,.45); deck.position.set(0,.12,.54); g.add(deck);
     const lantern=makeMesh(new THREE.SphereGeometry(.065,8,6),glowWindowMat(0xffe082),false,false); lantern.position.set(.22,.6,.38); g.add(lantern);
-    // Cute 3D Sculpted Otter Mascot Statue beside plaza
+    // Handcrafted 3D Folded Origami Teacher Otter Statue beside plaza
     const ot=new THREE.Group(); ot.position.set(-.68,.12,.68);
-    const oBase=cyl(0xbdb4a4,.2,.24,.12,8); oBase.position.y=.06; ot.add(oBase);
-    const oBody=cyl(0x2a8a74,.11,.15,.26,8); oBody.position.y=.24; ot.add(oBody);
-    const oHead=sphere(0x9a694c,.13,10,8); oHead.position.y=.44; ot.add(oHead);
-    [-.09,.09].forEach(ex=>{const ear=sphere(0x7a4d3b,.04,6,5); ear.position.set(ex,.54,0); ot.add(ear);});
+    const oBase=cyl(0xd8c29a,.22,.26,.11,6,{roughness:.95}); oBase.position.y=.055; ot.add(oBase);
+    const origamiOtter=buildOrigamiOtter3D(THREE,.62); origamiOtter.position.y=.11; ot.add(origamiOtter);
     g.add(ot);
     addBroadTree(g,-1.28,-.45,.92,0x499b66,11); addPineTree(g,1.25,-.52,.88,12); addBroadTree(g,1.15,.58,.75,0x61b271,13);
     addFlowers(g,.65,.78,6,14); addFlowers(g,-1.05,.55,5,15);
@@ -634,7 +632,7 @@ const visitorOptions={
 let visitorState={name:'探險訪客',gender:'neutral',hair:'short',clothing:'maker',accessories:[]}, visitorPhotos=JSON.parse(localStorage.getItem('otter-photos')||'[]'), visitorAvatar=null;
 const esc=s=>String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
 function avatarSvg(v,otter=false){
-  if(otter)return `<svg class="avatar-svg" viewBox="0 0 120 150" role="img" aria-label="阿特老師水獺"><ellipse cx="60" cy="137" rx="34" ry="7" fill="#35685b33"/><circle cx="60" cy="57" r="31" fill="#9a694c" stroke="#704938" stroke-width="4"/><circle cx="34" cy="35" r="11" fill="#7a4d3b" stroke="#704938" stroke-width="3"/><circle cx="86" cy="35" r="11" fill="#7a4d3b" stroke="#704938" stroke-width="3"/><path d="M49 62q11 10 22 0" fill="none" stroke="#5c3b2c" stroke-width="4" stroke-linecap="round"/><path d="M34 88h52l10 49H24z" fill="#2a8a74" stroke="#185f51" stroke-width="4"/><path d="M48 91h24v34H48z" fill="#f5d59e"/><text x="60" y="116" text-anchor="middle" font-size="17" fill="#e46a5e">✦</text><path d="M34 54h22m8 0h22M56 54h8" stroke="#273d3b" stroke-width="4" fill="none"/></svg>`;
+  if(otter)return getOrigamiOtterSVG('avatar-svg origami-otter-svg',false);
   const colors={maker:'#2a8a74',nature:'#6d9b62',school:'#5674a6',travel:'#b66b55'}, skin={female:'#efb68e',male:'#d9936c',neutral:'#e6a77d'};
   const body=v.gender==='female'?`<path d="M31 88h58l15 48H16z"`:`<path d="M28 88h64l8 48H20z"`;
   const hair=v.hair==='long'?`<path d="M28 55q-4 47 10 51h44q14-7 10-51z" fill="#49332e"/>`:v.hair==='curl'?`<path d="M29 53q5-30 31-30t31 30v25H29z" fill="#3f2b2a"/><circle cx="29" cy="48" r="9" fill="#3f2b2a"/><circle cx="91" cy="48" r="9" fill="#3f2b2a"/>`:v.hair==='cap'?`<path d="M25 45q5-30 35-30t35 30v8H25z" fill="#e46a5e"/><path d="M20 48q40-14 86 0" fill="none" stroke="#b94c43" stroke-width="7"/>`:`<path d="M30 49q5-27 30-27t30 27v13H30z" fill="#49332e"/>`;
