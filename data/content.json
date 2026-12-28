@@ -49,13 +49,37 @@
       "points": ["使用因材網進行自然科探究式教材與自主學習實作。", "AI 適合協助閱讀統整、摘要、格式改寫、簡報規劃與自我問答；提問要清楚並提供合適資料。", "數位工具是學習夥伴，不取代查證、思考與實驗。"],
       "extra": "AI 學習基地：數位看板與學習航線", "quiz": {"question": "使用 AI 協作時，哪個做法較合適？", "options": ["說清楚任務、資料與輸出格式", "完全不查證", "只貼一句話就要求答案"], "answer": 0},
       "sources": [{"label": "如何用 AI 指導科學與科技研究（使用者提供教材）", "url": ""}, {"label": "美麥人生課程素材（使用者提供教材）", "url": ""}]
+    },
+    {
+      "order": 6, "id": "island-06", "name": "自然自主學習島", "category": "工作與創作", "icon": "🧪", "intro": "依據臺灣 108 課綱翰林版國中自然六冊與創客數位製造建置的自主學習四學模式數位教學島嶼，串聯 59 單元實驗室、原理模擬、互動簡報、素養模擬考、OMR 讀卡與 50 本科學史探索館。",
+      "points": ["完整涵蓋國中生物 34 單元、理化 16 單元、地球科學 5 單元與創客 4 專題（共 59 單元，100% 附 AI 日系彩漫任務學習單）。", "內建 59 套 HTML5 原理模擬室、59 套線上互動簡報、1,497 題素養與 33 大章節 40 題會考模擬試卷館，以及 6/7-Bit 光學讀卡系統。", "全新上線 50 本《科學家的第一手筆記》科學史探索館（150 組古今問答與判斷題）、皮倫特星球 8 頁探究彩漫與全站系統架構說明書。"],
+      "extra": "四學模式科學探索館：原理模擬塔・科學史典籍閣",
+      "quiz": {"question": "「自然自主學習島」完整整合了哪四大領域共 59 個核心教學單元？", "options": ["生物、理化、地球科學與創客課程", "只有紙本筆記沒有互動實驗", "只有單一章節的靜態簡報"], "answer": 0},
+      "links": [
+        {"label": "🧬 國中生物總入口（34 單元）", "url": "https://otterlin.github.io/bio7-srl-hub/"},
+        {"label": "⚛️ 國中理化總入口（16 單元）", "url": "https://otterlin.github.io/phychem-srl-hub/"},
+        {"label": "🌍 地球科學總入口（5 單元）", "url": "https://otterlin.github.io/earth-srl-hub/"},
+        {"label": "🛠️ 創客課程總入口（4 專題）", "url": "https://otterlin.github.io/maker-srl-hub/"},
+        {"label": "🔬 59 單元互動原理模擬室", "url": "https://otterlin.github.io/phychem-srl-hub/sim-lab/"},
+        {"label": "🖥️ 59 單元線上互動簡報", "url": "https://otterlin.github.io/phychem-srl-hub/slides/"},
+        {"label": "🧩 素養題＆33章 40 題模擬試卷館", "url": "https://otterlin.github.io/phychem-srl-hub/literacy/"},
+        {"label": "📷 十分鐘測驗＆6-Bit OMR 讀卡", "url": "https://otterlin.github.io/bio7-srl-hub/omr-scanner/"},
+        {"label": "📜 科學史探索館（50 經典・150 題）", "url": "https://otterlin.github.io/bio7-srl-hub/history/"},
+        {"label": "📖 皮倫特星球 8 頁探究彩漫", "url": "https://otterlin.github.io/bio7-inquiry-comics/"},
+        {"label": "🏛️ 全站系統架構說明書", "url": "https://otterlin.github.io/bio7-srl-hub/architecture.html"}
+      ],
+      "sources": [
+        {"label": "國中自然自主學習四學模式數位教學島嶼", "url": "https://otterlin.github.io/bio7-srl-hub/"},
+        {"label": "全站系統架構說明書（ARCHITECTURE.md）", "url": "https://otterlin.github.io/bio7-srl-hub/architecture.html"}
+      ]
     }
   ],
   "webSources": [
     {"label": "阿特的 Maker 日誌", "url": "https://sites.google.com/tyjh.tc.edu.tw/maker/%E9%A6%96%E9%A0%81"},
     {"label": "阿特老師生物模擬網站", "url": "https://sites.google.com/tyjh.tc.edu.tw/biosemi/%E9%A6%96%E9%A0%81"},
     {"label": "大雅國中校園植物", "url": "https://sites.google.com/tyjh.tc.edu.tw/plant/%E9%A6%96%E9%A0%81"},
-    {"label": "懸吊振翅木鳥 GitHub 專案（查詢日期：2026-11-09）", "url": "https://github.com/otterlin/flying-wooden-bird"}
+    {"label": "懸吊振翅木鳥 GitHub 專案（查詢日期：2026-11-09）", "url": "https://github.com/otterlin/flying-wooden-bird"},
+    {"label": "自然自主學習島｜59 單元數位教學島嶼", "url": "https://otterlin.github.io/bio7-srl-hub/"}
   ],
   "sourceNote": "本站為非官方整理，正確資訊以原網站、GitHub 專案與提供的原始資料為準。GitHub 專案查詢日期：2026-11-09；其他公開網站資料查詢日期：2026-10-27。地標命名、互動設計與小測驗為示意／自編練習題。"
 }
